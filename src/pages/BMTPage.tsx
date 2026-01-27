@@ -35,7 +35,7 @@ const BMTPage = () => {
             <div id="testimonials">
                 <BMTTestimonials />
             </div>
-            <RisksRecovery />
+
             <InternationalPatientServices />
             <TripPlanningTimeline />
             <BMTCTABanner />
