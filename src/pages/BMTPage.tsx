@@ -27,9 +27,9 @@ const BMTPage = () => {
             </div>
             <ConditionsTreated />
             <BMTCTABanner />
-            <div id="procedure">
+            {/* <div id="procedure">
                 <BMTProcedure />
-            </div>
+            </div> */}
             <BMTTypes />
             <BMTTechnologies />
             <div id="testimonials">
