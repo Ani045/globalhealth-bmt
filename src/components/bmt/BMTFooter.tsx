@@ -1,3 +1,5 @@
+import { Phone, MessageCircle } from 'lucide-react';
+
 const BMTFooter = () => {
     const scrollToForm = () => {
         const nameField = document.querySelector('input[name="name"]') as HTMLInputElement;
@@ -8,6 +10,9 @@ const BMTFooter = () => {
             }, 500);
         }
     };
+
+    const phoneNumber = '+919821944337';
+    const whatsappLink = `https://wa.me/${phoneNumber.replace('+', '')}`;
 
     return (
         <footer className="bg-[#1a365d] text-white py-8">
@@ -20,12 +25,30 @@ const BMTFooter = () => {
                     <p className="text-white/70 mb-4 max-w-xl mx-auto text-sm">
                         Get a free personalized quote for Bone Marrow Transplant. Our team is ready to assist you.
                     </p>
-                    <button
-                        onClick={scrollToForm}
-                        className="bg-[#DC2626] text-[#fff] px-8 py-3 rounded-lg font-bold hover:bg-[#EF4444] transition-colors shadow-lg"
-                    >
-                        Get Free Quote
-                    </button>
+                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                        <button
+                            onClick={scrollToForm}
+                            className="bg-[#DC2626] text-[#fff] px-8 py-3 rounded-lg font-bold hover:bg-[#EF4444] transition-colors shadow-lg"
+                        >
+                            Get Free Quote
+                        </button>
+                        <a
+                            href={`tel:${phoneNumber}`}
+                            className="bg-white/10 border border-white/30 text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/20 transition-colors flex items-center gap-2 justify-center"
+                        >
+                            <Phone className="w-4 h-4" />
+                            +91 98219 44337
+                        </a>
+                        <a
+                            href={whatsappLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-[#25D366] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#1da851] transition-colors flex items-center gap-2 justify-center"
+                        >
+                            <MessageCircle className="w-4 h-4" />
+                            WhatsApp
+                        </a>
+                    </div>
                 </div>
 
                 {/* Bottom Footer with Logo */}
@@ -50,3 +73,4 @@ const BMTFooter = () => {
 };
 
 export default BMTFooter;
+

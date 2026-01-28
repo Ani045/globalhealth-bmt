@@ -1,16 +1,6 @@
-import { useState } from 'react';
-import { Syringe, Radiation, Heart, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Syringe, Radiation, Heart } from 'lucide-react';
 
 const BMTProcedure = () => {
-    const [currentStep, setCurrentStep] = useState(0);
-
-    const nextStep = () => {
-        setCurrentStep((prev) => (prev + 1) % steps.length);
-    };
-
-    const prevStep = () => {
-        setCurrentStep((prev) => (prev - 1 + steps.length) % steps.length);
-    };
     const steps = [
         {
             step: 1,

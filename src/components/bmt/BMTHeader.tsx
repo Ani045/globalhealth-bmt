@@ -26,7 +26,7 @@ const BMTHeader = () => {
     const navItems = [
         { label: 'About BMT', href: 'about-bmt' },
         { label: 'Why Choose Us', href: 'why-fmri' },
-        { label: 'Procedure', href: 'procedure' },
+
 
         { label: 'FAQ', href: 'faq' }
     ];

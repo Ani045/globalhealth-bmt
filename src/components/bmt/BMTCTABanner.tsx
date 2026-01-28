@@ -1,4 +1,4 @@
-import { ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight, Phone, MessageCircle } from 'lucide-react';
 
 const BMTCTABanner = () => {
     const scrollToForm = () => {
@@ -10,6 +10,9 @@ const BMTCTABanner = () => {
             }, 500);
         }
     };
+
+    const phoneNumber = '+919821944337';
+    const whatsappLink = `https://wa.me/${phoneNumber.replace('+', '')}`;
 
     return (
         <section className="py-8 bg-gradient-to-r from-[#1a365d] to-[#2c5282]">
@@ -35,11 +38,20 @@ const BMTCTABanner = () => {
                             <ArrowRight className="w-4 h-4" />
                         </button>
                         <a
-                            href="tel:+919999999999"
+                            href={`tel:${phoneNumber}`}
                             className="bg-white/10 border border-white/30 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-white/20 transition-colors flex items-center gap-2 justify-center text-sm"
                         >
                             <Phone className="w-4 h-4" />
-                            Call Now
+                            +91 98219 44337
+                        </a>
+                        <a
+                            href={whatsappLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-[#25D366] text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-[#1da851] transition-colors flex items-center gap-2 justify-center text-sm"
+                        >
+                            <MessageCircle className="w-4 h-4" />
+                            WhatsApp
                         </a>
                     </div>
                 </div>
@@ -49,3 +61,4 @@ const BMTCTABanner = () => {
 };
 
 export default BMTCTABanner;
+

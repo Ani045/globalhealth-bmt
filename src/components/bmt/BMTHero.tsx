@@ -64,7 +64,7 @@ const BMTHero = () => {
         e.preventDefault();
         try {
             const formData = new FormData(e.currentTarget);
-            const response = await fetch('https://app.formester.com/forms/W1rh6HipC/submissions', {
+            const response = await fetch('https://app.formester.com/forms/yuGPJbd6J/submissions', {
                 method: 'POST',
                 body: formData,
             });
@@ -183,7 +183,7 @@ const BMTHero = () => {
                                 </p>
                             </div>
 
-                            <form accept-charset='UTF-8' action='https://app.formester.com/forms/W1rh6HipC/submissions' method='POST' onSubmit={handleFormSubmit} className="space-y-2.5">
+                            <form accept-charset='UTF-8' action='https://app.formester.com/forms/yuGPJbd6J/submissions' method='POST' onSubmit={handleFormSubmit} className="space-y-2.5">
                                 <div className="grid grid-cols-2 gap-2">
                                     <input
                                         type="text"
@@ -278,23 +278,92 @@ const BMTHero = () => {
                                 <h2 className="text-base font-bold text-[#1a365d]">
                                     Get Free Quote
                                 </h2>
+                                <p className="text-gray-500 text-xs">
+                                    Connect with our BMT specialists
+                                </p>
                             </div>
 
-                            <form accept-charset='UTF-8' action='https://app.formester.com/forms/W1rh6HipC/submissions' method='POST' onSubmit={handleFormSubmit} className="space-y-2">
+                            <form accept-charset='UTF-8' action='https://app.formester.com/forms/yuGPJbd6J/submissions' method='POST' onSubmit={handleFormSubmit} className="space-y-2">
                                 <div className="grid grid-cols-2 gap-2">
-                                    <input type="text" name="name" required className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Name *" />
-                                    <input type="tel" name="phone" required className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Phone *" />
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        value={formData.name}
+                                        onChange={handleInputChange}
+                                        required
+                                        className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:border-[#1a365d] focus:outline-none text-sm"
+                                        placeholder="Full Name *"
+                                    />
+                                    <input
+                                        type="number"
+                                        name="age"
+                                        value={formData.age}
+                                        onChange={handleInputChange}
+                                        required
+                                        className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:border-[#1a365d] focus:outline-none text-sm"
+                                        placeholder="Age *"
+                                    />
                                 </div>
-                                <select name="countrySelect" required className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm">
+
+                                <select
+                                    name="countrySelect"
+                                    value={formData.nationality && formData.countryCode ? `${formData.nationality}|${formData.countryCode}` : ''}
+                                    onChange={handleCountryChange}
+                                    required
+                                    className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:border-[#1a365d] focus:outline-none text-sm"
+                                >
                                     <option value="">Select Country *</option>
                                     {countries.map((country) => (
-                                        <option key={country.name} value={`${country.name}|${country.code}`}>{country.name}</option>
+                                        <option key={country.name} value={`${country.name}|${country.code}`}>
+                                            {country.name} ({country.code})
+                                        </option>
                                     ))}
                                 </select>
-                                <textarea name="message" rows={2} className="w-full px-3 py-2 border border-gray-200 rounded-lg resize-none text-sm" placeholder="Medical Concerns..."></textarea>
+
+                                <div className="flex gap-2">
+                                    <input
+                                        type="text"
+                                        value={formData.countryCode}
+                                        readOnly
+                                        className="w-16 px-2 py-2 border border-gray-200 rounded-lg bg-gray-50 text-sm text-center"
+                                        placeholder="Code"
+                                    />
+                                    <input
+                                        type="tel"
+                                        name="phone"
+                                        value={formData.phone}
+                                        onChange={handleInputChange}
+                                        required
+                                        className="flex-1 px-3 py-2 border border-gray-200 rounded-lg focus:border-[#1a365d] focus:outline-none text-sm"
+                                        placeholder="Phone Number *"
+                                    />
+                                </div>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value={formData.email}
+                                    onChange={handleInputChange}
+                                    className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:border-[#1a365d] focus:outline-none text-sm"
+                                    placeholder="Email Address"
+                                />
+
+                                <textarea
+                                    name="message"
+                                    value={formData.message}
+                                    onChange={handleInputChange}
+                                    rows={2}
+                                    className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:border-[#1a365d] focus:outline-none resize-none text-sm"
+                                    placeholder="Medical Concerns..."
+                                ></textarea>
+
                                 <button type="submit" className="w-full bg-[#1a365d] text-white py-2.5 rounded-lg font-semibold text-sm">
                                     Get Free Quote
                                 </button>
+
+                                <p className="text-xs text-gray-400 text-center">
+                                    🔒 Your information is secure
+                                </p>
                             </form>
                         </div>
                     </div>
